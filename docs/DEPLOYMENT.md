@@ -97,13 +97,22 @@ docker compose config -q
 
 ## Data and backups
 
-Back up the compose volume rather than individual files:
+For a local checkout, use the tested backup helper:
+
+```
+python3 scripts/backup.py backend/data/index.db backend/data/backups/latest
+python3 scripts/restore.py backend/data/backups/latest backend/data/index.db
+```
+
+The backup copies the SQLite database through the online backup API and includes the uploads tree plus a manifest. Stop the backend before restoring.
+
+For Compose deployments, back up the volume rather than individual files:
 
 ```
 docker run --rm -v tiny-search-engine_backend_data:/data -v "$PWD":/backup alpine tar czf /backup/index_backup.tar.gz -C /data .
 ```
 
-Confirm the volume name with `docker volume ls`; compose prefixes it with the project name.
+Confirm the volume name with `docker volume ls`; compose prefixes it with the project name. Test restores regularly; an untested backup is not a backup.
 
 ## Operational limits
 
