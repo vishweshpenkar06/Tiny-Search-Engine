@@ -88,6 +88,8 @@ docs/                 API, architecture, deployment and changelog
 - `docs/ARCHITECTURE.md` — components and request lifecycle
 - `docs/DEPLOYMENT.md` — configuration and operations
 - `docs/CHANGELOG-IMPROVE.md` — improvement workstream
+- `docs/THREAT_MODEL.md` — security boundaries and residual risks
+- `docs/PRIVACY.md` — local-first data handling summary
 - `SECURITY.md` — reporting and hardening notes
 
 ## License
