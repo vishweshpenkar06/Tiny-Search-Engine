@@ -18,7 +18,7 @@ export interface SearchState {
 
 export const DEFAULT_SEARCH_STATE: SearchState = {
   q: '',
-  ranking: 'bm25',
+  ranking: 'tfidf',
   mode: 'lexical',
   fuzzy: true,
   threshold: 0,

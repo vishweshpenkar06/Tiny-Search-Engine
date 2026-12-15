@@ -399,7 +399,7 @@ def execute_search(
 ) -> SearchPage:
     started = time.perf_counter()
     mode = str(getattr(options, "mode", "lexical") or "lexical").lower()
-    ranking = str(getattr(options, "ranking", "bm25") or "bm25").lower()
+    ranking = str(getattr(options, "ranking", "tfidf") or "tfidf").lower()
     if ranking not in ("tfidf", "bm25", "learned"):
         raise ValueError(f"Unsupported ranking: {ranking}")
     if mode not in ("lexical", "semantic", "hybrid"):

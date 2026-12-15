@@ -68,7 +68,7 @@ class SnapshotData:
 
 @dataclass(frozen=True)
 class SearchOptions:
-    ranking: str = "bm25"
+    ranking: str = "tfidf"
     mode: str = "lexical"
     fuzzy: bool = False
     threshold: float = 0.0

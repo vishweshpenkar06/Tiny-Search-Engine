@@ -181,7 +181,7 @@ class RankingTests(unittest.TestCase):
         snapshot = make_snapshot(
             [make_doc("d1", "alpha alpha beta"), make_doc("d2", "alpha gamma")], self.config
         )
-        raw = self.search(snapshot, spec("alpha", "alpha")).results
+        raw = self.search(snapshot, spec("alpha", "alpha"), ranking="bm25").results
         by_id = {hit.doc_id: hit for hit in raw}
         idf = math.log(1.0 + (2 - 2 + 0.5) / (2 + 0.5))
         first = idf * (2 * 2.2) / (2 + 1.2 * (0.25 + 0.75 * 3 / 2.5))

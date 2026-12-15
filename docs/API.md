@@ -30,7 +30,7 @@ Multipart field `files`. Returns `{"upload_id": string, "file_count": number, "r
 
 ### `POST /api/index`
 
-Request `{"upload_id": string, "ranking": "tfidf" | "bm25"}`. Returns `202 {"job_id": string, "status": "queued", "generation": number}`.
+Request `{"upload_id": string, "ranking": "tfidf" | "bm25" | "learned"}`. Returns `202 {"job_id": string, "status": "queued", "generation": number}`.
 
 ### `GET /api/index/status?job_id=...`
 
@@ -45,7 +45,7 @@ Returns `{"job_id": string, "status": "cancelling"}`.
 Request fields:
 
 - `query`: string, required, max 500 chars.
-- `ranking`: `tfidf` | `bm25` | `learned`, default `bm25`. `rank` is accepted as an alias. `learned` blends normalized BM25, TF-IDF and optional semantic scores using `backend/core/ranker_weights.json`.
+- `ranking`: `tfidf` | `bm25` | `learned`, default `tfidf` (the held-out winner). `rank` is accepted as an alias. `learned` blends normalized BM25, TF-IDF and optional semantic scores using `backend/core/ranker_weights.json`.
 - `mode`: `lexical` | `semantic` | `hybrid`, default `lexical`.
 - `fuzzy`: boolean, default true. Set false for controlled ranking comparisons.
 - `threshold`: number 0–1 applied to the normalized score.

@@ -205,7 +205,7 @@ export function uploadFiles(files: File[], options?: RequestOptions): Promise<Up
 
 export function startIndexing(
   uploadId: string,
-  ranking: 'tfidf' | 'bm25' = 'bm25',
+  ranking: 'tfidf' | 'bm25' | 'learned' = 'tfidf',
   options?: RequestOptions,
 ): Promise<StartIndexResponse> {
   return requestJson<StartIndexResponse>(
@@ -252,7 +252,7 @@ function clampInteger(value: number | undefined, min: number, max: number, fallb
 
 function normalizeSearchBody(params: SearchRequest): Record<string, unknown> {
   const query = (params.query ?? '').trim().slice(0, DEFAULT_LIMITS.max_query_length)
-  const ranking = params.ranking === 'tfidf' || params.ranking === 'learned' ? params.ranking : 'bm25'
+  const ranking = params.ranking === 'bm25' || params.ranking === 'learned' ? params.ranking : 'tfidf'
   const mode = params.mode === 'semantic' || params.mode === 'hybrid' ? params.mode : 'lexical'
   const sort = params.sort === 'filename' || params.sort === 'size' ? params.sort : 'relevance'
   const threshold = typeof params.threshold === 'number' && Number.isFinite(params.threshold)
@@ -282,7 +282,7 @@ function normalizeSearchBody(params: SearchRequest): Record<string, unknown> {
 function emptySearchResponse(body: Record<string, unknown>): SearchResponse {
   return {
     query: String(body.query ?? ''),
-    ranking: String(body.ranking ?? 'bm25'),
+    ranking: String(body.ranking ?? 'tfidf'),
     mode: String(body.mode ?? 'lexical'),
     generation: observedGeneration,
     total_results: 0,

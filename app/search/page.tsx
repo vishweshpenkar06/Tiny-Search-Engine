@@ -25,8 +25,8 @@ import { ResultSkeleton } from '@/components/result-skeleton'
 import { ErrorBoundary } from '@/components/error-boundary'
 
 const RANKING_OPTIONS: Array<{ value: SearchState['ranking']; label: string }> = [
-  { value: 'bm25', label: 'BM25' },
   { value: 'tfidf', label: 'TF-IDF' },
+  { value: 'bm25', label: 'BM25' },
   { value: 'learned', label: 'Learned' },
 ]
 

@@ -123,7 +123,7 @@ class IndexService:
     def analyzer(self):
         return self._analyzer
 
-    def start_upload_index(self, upload_id: str, ranking: str = "bm25") -> JobRef:
+    def start_upload_index(self, upload_id: str, ranking: str = "tfidf") -> JobRef:
         job = self.store.claim_job("upload", {"upload_id": upload_id, "ranking": ranking})
         if job is None:
             raise RuntimeError("Another indexing job is already running")

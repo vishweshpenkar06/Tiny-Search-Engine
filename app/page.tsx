@@ -59,7 +59,7 @@ export default function HomePage() {
       if (upload.rejected.length > 0) {
         setNotice(`${upload.rejected.length} file(s) were rejected by the server.`)
       }
-      const job = await startIndexing(upload.upload_id, 'bm25')
+      const job = await startIndexing(upload.upload_id, 'tfidf')
       router.push(`/progress?jobId=${encodeURIComponent(job.job_id)}`)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to start indexing')

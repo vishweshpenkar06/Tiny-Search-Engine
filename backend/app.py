@@ -233,7 +233,7 @@ def create_app(config: Config | None = None, service=None) -> Flask:
             raise ApiError(f"{key} must be a boolean", 400, "invalid_parameter")
         return value
 
-    def query_vector(mode: str, text: str, ranking: str = "bm25"):
+    def query_vector(mode: str, text: str, ranking: str = "tfidf"):
         if not cfg.embeddings_enabled or (mode not in ("semantic", "hybrid") and ranking != "learned"):
             return None
         from core.embeddings import embed_query
@@ -357,7 +357,7 @@ def create_app(config: Config | None = None, service=None) -> Flask:
         upload_id = data.get("upload_id")
         if not _valid_uuid(upload_id):
             raise ApiError("upload_id must be a UUID", 400, "invalid_upload_id")
-        ranking = enum_value(data, "ranking", RANKING_MODES, "bm25")
+        ranking = enum_value(data, "ranking", RANKING_MODES, "tfidf")
         batch_id = str(upload_id)
         if not (cfg.upload_dir / batch_id).is_dir():
             raise ApiError("Upload not found", 404, "upload_not_found")
@@ -412,8 +412,8 @@ def create_app(config: Config | None = None, service=None) -> Flask:
         if spec.is_empty:
             raise ApiError("Query cannot be empty", 400, "invalid_query")
 
-        ranking_value = data.get("ranking", data.get("rank", "bm25"))
-        ranking = enum_value({"value": ranking_value}, "value", RANKING_MODES, "bm25")
+        ranking_value = data.get("ranking", data.get("rank", "tfidf"))
+        ranking = enum_value({"value": ranking_value}, "value", RANKING_MODES, "tfidf")
         mode = enum_value(data, "mode", RETRIEVAL_MODES, "lexical")
         fuzzy = bool_value(data, "fuzzy", True)
         sort = enum_value(data, "sort", SORT_MODES, "relevance")
