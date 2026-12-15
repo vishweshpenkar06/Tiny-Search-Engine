@@ -64,6 +64,9 @@ def _field_length(data: SnapshotData, doc_id: str, field: str) -> int:
 
 
 def _average_field_length(data: SnapshotData, field: str) -> float:
+    cached = data.average_lengths.get(field)
+    if cached is not None:
+        return cached or 1.0
     count = len(data.documents)
     if count == 0:
         return 1.0
@@ -90,6 +93,11 @@ def build_postings(data: SnapshotData, analyzer: Analyzer) -> SnapshotData:
             doc_id: Posting(tf=len(positions), positions=tuple(sorted(positions)))
             for doc_id, positions in per_doc.items()
         }
+    count = len(data.documents)
+    data.average_lengths.clear()
+    for field in search_fields():
+        total = sum(lengths.get(field, 0) for lengths in data.field_lengths.values())
+        data.average_lengths[field] = total / count if count else 1.0
     return data
 
 

@@ -58,6 +58,7 @@ class SnapshotData:
     documents: dict[str, StoredDocument] = field(default_factory=dict)
     postings: dict[tuple[str, str], dict[str, Posting]] = field(default_factory=dict)
     field_lengths: dict[str, dict[str, int]] = field(default_factory=dict)
+    average_lengths: dict[str, float] = field(default_factory=dict)
     vectors: dict[str, tuple[float, ...]] = field(default_factory=dict)
     vector_model: str | None = None
 
