@@ -81,8 +81,8 @@ export default function HomePage() {
             Search Your Documents
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-            A search engine built from scratch. Index your documents and search with
-            BM25 and TF-IDF ranking across lexical, semantic, and hybrid modes.
+            A local-first search engine built from scratch. Index your documents and search with
+            TF-IDF by default, plus BM25, learned, semantic and hybrid modes.
           </p>
         </div>
 
@@ -127,6 +127,9 @@ export default function HomePage() {
             <p className="mt-1 text-xs text-muted-foreground">
               Uploads ai.txt, fox.txt, and web.md from the bundled samples through the API.
             </p>
+            <Link href="/setup" className="mt-3 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring">
+              Open the setup checklist
+            </Link>
           </div>
         </div>
 
@@ -174,7 +177,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="mt-4 font-semibold text-foreground">Fast Indexing</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  An inverted index stores term positions and BM25 statistics for each document.
+                  An inverted index stores term positions and ranking statistics for each document.
                 </p>
               </CardContent>
             </Card>
@@ -186,7 +189,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="mt-4 font-semibold text-foreground">Smart Search</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  BM25 relevance scoring ranks results, with filters and explanations for every match.
+                  TF-IDF scoring ranks results by default, with BM25/learned options, filters and explanations for every match.
                 </p>
               </CardContent>
             </Card>

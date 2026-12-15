@@ -171,7 +171,7 @@ function ProgressContent() {
                 <>
                   <h2 className="text-xl font-semibold text-foreground">Indexing Documents</h2>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Building the inverted index with BM25 statistics…
+                    Building the inverted index…
                   </p>
                 </>
               )}
