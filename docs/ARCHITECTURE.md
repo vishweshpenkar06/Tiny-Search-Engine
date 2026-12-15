@@ -63,4 +63,4 @@ The browser never learns the Flask origin. Only the Next.js container publishes 
 
 ## Evaluation and benchmarks
 
-`eval/` is a deterministic CI smoke set: 20 documents, 12 graded queries, fixed metric definitions in `eval/BASELINE.md`. `eval/run_eval.py` computes nDCG@10, MRR and Recall@10 either with a static TF-IDF ranker or against a live API. `benchmarks/` generates 10k or 100k documents and measures index build and query latency with `perf_counter_ns`. Neither is a substitute for the full 50-query, 100-document gold set in the IMPROVE spec.
+`eval/` is a deterministic fixture set: 100 documents, 50 graded queries, fixed metric definitions in `eval/BASELINE.md`, and a 35-dev / 15-held-out split. `eval/run_eval.py` computes nDCG@10, MRR and Recall@10 either with a static TF-IDF ranker or against a live API; `eval/train_ranker.py` fits learned weights on dev queries only. `benchmarks/` generates 10k or 100k documents and measures the simplified local harness with `perf_counter_ns`; it is not production-path load evidence.
