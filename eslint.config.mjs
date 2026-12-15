@@ -7,7 +7,7 @@ export default defineConfig([
   ...nextTs,
   globalIgnores(['.next/**', 'node_modules/**', 'next-env.d.ts', 'components/ui/**', 'hooks/use-toast.ts']),
   {
-    files: ['app/progress/page.tsx', 'app/search/page.tsx'],
+    files: ['app/setup/page.tsx', 'app/progress/page.tsx', 'app/search/page.tsx'],
     rules: { 'react-hooks/set-state-in-effect': 'off' },
   },
 ])

@@ -18,14 +18,19 @@ export function Header({ showBackButton }: HeaderProps) {
           <span className="text-xl font-semibold text-foreground">Tiny Search</span>
         </Link>
         
-        {showBackButton && (
-          <Link
-            href="/"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Back to Home
+        <div className="flex items-center gap-4">
+          <Link href="/setup" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            Setup
           </Link>
-        )}
+          {showBackButton && (
+            <Link
+              href="/"
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Back to Home
+            </Link>
+          )}
+        </div>
       </div>
     </header>
   )
