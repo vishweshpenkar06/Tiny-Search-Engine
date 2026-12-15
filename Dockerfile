@@ -1,7 +1,7 @@
 # ---- Frontend Dockerfile ----
 ARG BACKEND_ORIGIN=http://backend:5000
 
-FROM node:20-alpine AS base
+FROM node:26-alpine AS base
 
 # Install dependencies only when needed
 FROM base AS deps
