@@ -4,6 +4,17 @@ All notable changes for the real-IR improvement effort. Entries are grouped by w
 
 ## [Unreleased] — 2026-11-25
 
+### v1.0 downloadable release readiness
+
+- Added pinned Docker release bundle (`docker-compose.release.yml`), GHCR image workflow with SBOM/provenance, `VERSION`, and `scripts/install-docker.sh`.
+- Added `/setup` first-run checklist with readiness, limits, and one-click sample indexing.
+- Added tested backup/restore tooling (`scripts/backup.py`, `scripts/restore.py`) using the SQLite online backup API.
+- Added threat model, privacy summary, stricter CSP directives, Dependabot, and expanded CI checks.
+- Made TF-IDF the default ranking mode across API, frontend and indexing defaults; BM25 and learned remain opt-in.
+- Cached snapshot field-length averages to avoid recomputing them on every query.
+- Renamed package to `tiny-search-engine` 1.0.0 and removed unused `bash` and `autoprefixer` dependencies.
+- Added contributor scaffolding: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue templates and PR template.
+
 ### API wiring and delivery
 
 - Replaced the global Flask server with `create_app(config=None, service=None)` and a module-level `app` for WSGI.

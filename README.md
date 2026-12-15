@@ -100,6 +100,7 @@ docs/                 API, architecture, deployment and changelog
 - `docs/CHANGELOG-IMPROVE.md` — improvement workstream
 - `docs/THREAT_MODEL.md` — security boundaries and residual risks
 - `docs/PRIVACY.md` — local-first data handling summary
+- `docs/RELEASE_CHECKLIST.md` — tagging and publishing checklist
 - `SECURITY.md` — reporting and hardening notes
 
 ## License
