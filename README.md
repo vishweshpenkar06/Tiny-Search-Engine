@@ -7,7 +7,7 @@ A small full-stack search engine built without Elasticsearch or a hosted search 
 - Backend API matching `docs/API.md`: health, readiness, config, upload, index jobs, search, document retrieval and opt-in crawling.
 - HTTP Basic auth on API routes, with `Origin` checks on mutations when auth is enabled.
 - Streaming uploads with per-file limits, rejection lists and opaque UUID batch ids.
-- Typed search options: `tfidf` default ranking plus `bm25` and `learned`, `lexical`, `semantic` or `hybrid` mode, fuzzy flag, threshold, pagination, sort and filters.
+- Typed search options: `tfidf` default ranking plus `bm25` and `learned`, `lexical`, `semantic` or `hybrid` mode, fuzzy flag, threshold, pagination, sort and filters. Semantic mode supports local hashing by default and vendored FastEmbed models, with `sentence-transformers/all-MiniLM-L6-v2` as the recommended model.
 - SQLite-backed index service with generations and job tracking.
 - Deterministic evaluation fixtures and a benchmark generator.
 - Docker Compose deployment with one published port and a durable data volume.
@@ -88,7 +88,7 @@ docs/                 API, architecture, deployment and changelog
 ## Notes and limits
 
 - One gunicorn worker is intentional: generation state is held in that process. Run a single backend replica.
-- Semantic and hybrid modes use deterministic local hashing by default, or a vendored FastEmbed ONNX model when `EMBEDDING_MODEL` is set; lexical modes work without one.
+- Semantic and hybrid modes use deterministic local hashing by default, or a vendored FastEmbed ONNX model when `EMBEDDING_MODEL` is set. The recommended vendored model is `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0, 384 dimensions); `BAAI/bge-small-en-v1.5` remains supported. Lexical modes work without a model.
 - The crawler is disabled unless `ENABLE_CRAWLER=true` and should only be pointed at sites you are allowed to fetch.
 - The evaluation set is a CI smoke fixture, not a production quality signal.
 

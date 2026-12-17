@@ -4,7 +4,7 @@ import importlib
 from pathlib import Path
 
 
-DEFAULT_MODEL = "BAAI/bge-small-en-v1.5"
+DEFAULT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
 def sha256_file(path: Path) -> str:

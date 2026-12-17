@@ -71,7 +71,8 @@ All notable changes for the real-IR improvement effort. Entries are grouped by w
 - Added `ranking=learned`, a linear blend of normalized BM25, TF-IDF and optional semantic scores using `backend/core/ranker_weights.json`.
 - Added `eval/train_ranker.py` with dev-only grid search and an optional dev-internal train/validation split; held-out queries are never used for training.
 - Exposed `learned` through the API contract, config, frontend ranking selector and evaluation CLI.
-- Committed dev-validation weights: BM25 0.0404, TF-IDF 0.1010, semantic 0.8586.
+- Added `sentence-transformers/all-MiniLM-L6-v2` as the recommended vendored FastEmbed model (Apache-2.0, 384 dimensions); BGE remains supported. Vendored it locally, re-indexed the eval corpus, and retrained learned weights for MiniLM (BM25 0.0194, TF-IDF 0.3982, semantic 0.5824).
+- MiniLM held-out results: semantic nDCG@10 0.7346, hybrid 0.8089, learned 0.8376 (p95 ≈16–18 ms). Faster than BGE here, still below TF-IDF 0.9032.
 - Recorded held-out learned nDCG@10 0.8458: better than BM25 and hybrid on this fixture, below TF-IDF.
 
 ### Not claimed
