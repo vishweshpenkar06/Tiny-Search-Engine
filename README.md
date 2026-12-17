@@ -164,9 +164,9 @@ No account is required for local use. If you enable admin auth, set `ADMIN_USERN
 |---|---|
 | ![Home upload screen](docs/images/home.png) | ![Setup checklist](docs/images/setup.png) |
 
-| Search results |
-|---|
-| ![Search results with facets and explanations](docs/images/search.png) |
+| Search results | Mobile search |
+|---|---|
+| ![Search results with facets and explanations](docs/images/search.png) | ![Mobile search results](docs/images/search-mobile.png) |
 
 ---
 

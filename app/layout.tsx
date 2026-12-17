@@ -14,8 +14,19 @@ const firaCode = Fira_Code({
 
 export const metadata: Metadata = {
   title: 'Tiny Search Engine',
-  description: 'A functional search engine built from scratch demonstrating data structures, algorithms, and systems design.',
-  generator: 'v0.app',
+  description: 'A local-first search engine built from scratch. Index your documents and search them privately with TF-IDF, BM25, learned and semantic modes.',
+  openGraph: {
+    title: 'Tiny Search Engine',
+    description: 'Your documents. Your machine. Instant search.',
+    images: [{ url: '/social-preview.png', width: 1280, height: 720, alt: 'Tiny Search Engine search results' }],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Tiny Search Engine',
+    description: 'Your documents. Your machine. Instant search.',
+    images: ['/social-preview.png'],
+  },
   icons: {
     icon: [
       {
